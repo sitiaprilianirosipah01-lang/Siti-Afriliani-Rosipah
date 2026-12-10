@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabungan Upin & Ipin</title>
+<title>Tabungan Bikini Bottom</title>
 
 <style>
 * {
@@ -15,26 +14,36 @@
 
 body {
     font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #fff3a6, #b9e8ff);
-    color: #333;
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff55 5px, transparent 7px),
+        radial-gradient(circle at 80% 40%, #ffffff55 7px, transparent 9px),
+        radial-gradient(circle at 45% 75%, #ffffff55 5px, transparent 8px),
+        linear-gradient(180deg, #00bde8, #0876b9, #064d87);
+    background-size: 150px 180px, 200px 220px,
+                     180px 200px, cover;
+    background-attachment: fixed;
+    color: #18354a;
     min-height: 100vh;
     padding: 25px;
 }
 
 /* HEADER */
 header {
+    max-width: 950px;
+    margin: auto;
     text-align: center;
-    padding: 25px;
-    background: #ffcf33;
-    border: 4px solid #333;
-    border-radius: 25px;
-    box-shadow: 6px 6px 0 #333;
-    margin-bottom: 30px;
+    padding: 30px 20px;
+    background: #ffe45c;
+    border: 5px solid #173e65;
+    border-radius: 30px;
+    box-shadow: 7px 7px 0 #07395c;
+    position: relative;
+    overflow: hidden;
 }
 
 header h1 {
-    font-size: 32px;
-    color: #164b9a;
+    color: #0074b9;
+    font-size: 34px;
     text-shadow: 2px 2px white;
 }
 
@@ -43,44 +52,56 @@ header p {
     font-weight: bold;
 }
 
+.subtitle {
+    color: #e45d25;
+    font-size: 15px;
+}
+
 /* KARAKTER */
 .characters {
     display: flex;
     justify-content: center;
-    gap: 25px;
-    margin: 25px 0;
+    gap: 30px;
+    margin-top: 25px;
 }
 
 .character {
     text-align: center;
-    font-size: 45px;
+    font-size: 48px;
 }
 
 .character p {
     font-size: 14px;
-    font-weight: bold;
-    margin-top: 5px;
+    color: #173e65;
+}
+
+/* GELEMBUNG */
+.bubbles {
+    text-align: center;
+    font-size: 22px;
+    margin: 15px;
+    letter-spacing: 15px;
 }
 
 /* CONTAINER */
 .container {
     max-width: 950px;
-    margin: auto;
+    margin: 25px auto;
 }
 
 /* CARD */
 .card {
-    background: white;
-    border: 3px solid #333;
-    border-radius: 20px;
+    background: #e7faff;
+    border: 4px solid #174b70;
+    border-radius: 22px;
     padding: 25px;
     margin-bottom: 25px;
-    box-shadow: 5px 5px 0 #333;
+    box-shadow: 6px 6px 0 #043c63;
 }
 
 .card h2 {
-    color: #1656a5;
-    margin-bottom: 20px;
+    color: #0075ad;
+    margin-bottom: 22px;
 }
 
 /* FORM */
@@ -92,60 +113,64 @@ label {
     display: block;
     font-weight: bold;
     margin-bottom: 8px;
+    color: #164b6d;
 }
 
 input {
     width: 100%;
-    padding: 13px;
-    border: 2px solid #333;
+    padding: 14px;
+    border: 2px solid #2388b8;
     border-radius: 12px;
     font-size: 16px;
+    background: white;
     outline: none;
 }
 
 input:focus {
-    border-color: #f2bd20;
-    box-shadow: 0 0 5px #f2bd20;
+    border-color: #ffbc24;
+    box-shadow: 0 0 6px #ffbc24;
 }
 
 /* BUTTON */
 button {
     width: 100%;
     padding: 15px;
-    background: #ffcf33;
-    border: 3px solid #333;
-    border-radius: 12px;
+    background: #ffdc38;
+    border: 3px solid #174b70;
+    border-radius: 14px;
     font-size: 17px;
     font-weight: bold;
+    color: #174b70;
     cursor: pointer;
-    box-shadow: 4px 4px 0 #333;
+    box-shadow: 4px 4px 0 #174b70;
     transition: 0.2s;
 }
 
 button:hover {
-    background: #ffae00;
-    transform: translateY(-2px);
+    background: #ffb82d;
+    transform: translateY(-3px);
 }
 
-/* HASIL */
+/* RESULT */
 .result {
-    background: #d8f4ff;
-    border: 3px dashed #1656a5;
+    background: #bceeff;
+    border: 3px dashed #1682b4;
     border-radius: 18px;
     padding: 22px;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .result h3 {
-    color: #1656a5;
-    margin-bottom: 10px;
+    color: #0876ad;
+    margin-bottom: 12px;
 }
 
 .total {
     font-size: 30px;
-    color: #e53935;
     font-weight: bold;
+    color: #e66b22;
+    overflow-wrap: anywhere;
 }
 
 /* TABLE */
@@ -157,15 +182,15 @@ button:hover {
 
 table {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
     background: white;
-    min-width: 600px;
 }
 
 th {
-    background: #1656a5;
+    background: #0879b7;
     color: white;
-    padding: 13px;
+    padding: 14px;
     position: sticky;
     top: 0;
 }
@@ -173,19 +198,29 @@ th {
 td {
     padding: 12px;
     text-align: center;
-    border: 1px solid #ddd;
+    border: 1px solid #b5ddeb;
 }
 
 tr:nth-child(even) {
-    background: #fff6cf;
+    background: #e2f7ff;
 }
 
 /* FOOTER */
 footer {
+    max-width: 950px;
+    margin: auto;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
+    color: white;
     font-weight: bold;
-    color: #164b9a;
+    background: #07558a;
+    border: 3px solid #ffffff;
+    border-radius: 20px;
+}
+
+footer p {
+    margin-top: 8px;
+    font-size: 13px;
 }
 
 /* RESPONSIVE */
@@ -195,11 +230,19 @@ footer {
     }
 
     header h1 {
-        font-size: 23px;
+        font-size: 24px;
+    }
+
+    .characters {
+        gap: 15px;
+    }
+
+    .character {
+        font-size: 38px;
     }
 
     .card {
-        padding: 16px;
+        padding: 17px;
     }
 
     .total {
@@ -211,30 +254,36 @@ footer {
 
 <body>
 
-<div class="container">
+<!-- HEADER -->
+<header>
+    <h1>🫧 TABUNGAN BIKINI BOTTOM 🫧</h1>
 
-    <!-- HEADER -->
-    <header>
-        <h1>🌈 TABUNGAN UPIN & IPIN 🌈</h1>
-        <p>Rajin Menabung, Masa Depan Gemilang!</p>
+    <p>Welcome to SpongeBob's Saving World!</p>
+    <p class="subtitle">
+        Yuk menabung bersama penghuni Bikini Bottom!
+    </p>
 
-        <div class="characters">
-            <div class="character">
-                👦🏻
-                <p>Upin</p>
-            </div>
-
-            <div class="character">
-                👦🏻
-                <p>Ipin</p>
-            </div>
-
-            <div class="character">
-                👧🏻
-                <p>Kak Ros</p>
-            </div>
+    <div class="characters">
+        <div class="character">
+            🧽
+            <p>SpongeBob</p>
         </div>
-    </header>
+
+        <div class="character">
+            ⭐
+            <p>Patrick</p>
+        </div>
+
+        <div class="character">
+            🦑
+            <p>Squidward</p>
+        </div>
+    </div>
+</header>
+
+<div class="bubbles">🫧 🐚 🫧 🪸 🫧</div>
+
+<div class="container">
 
     <!-- INPUT -->
     <div class="card">
@@ -259,33 +308,36 @@ footer {
         </div>
 
         <button onclick="hitungTabungan()">
-            🪙 HITUNG TABUNGAN
+            🫧 HITUNG TABUNGAN 🫧
         </button>
     </div>
 
     <!-- HASIL -->
     <div class="card">
-        <h2>🎉 Hasil Simulasi Tabungan</h2>
+        <h2>🎉 Hasil Tabungan SpongeBob</h2>
 
         <div class="result">
-            <h3>Total Saldo Akhir</h3>
+            <h3>🏆 Total Saldo Akhir</h3>
+
             <div class="total" id="totalSaldo">
                 Rp0
             </div>
+
             <p id="keterangan">
-                Silakan hitung tabungan terlebih dahulu.
+                Ayo mulai menabung!
             </p>
         </div>
 
         <div class="result">
-            <h3>Jumlah Total Tabungan</h3>
+            <h3>🐚 Total Uang yang Ditabung</h3>
+
             <div class="total" id="totalMenabung">
                 Rp0
             </div>
         </div>
     </div>
 
-    <!-- RIWAYAT -->
+    <!-- TABEL -->
     <div class="card">
         <h2>📊 Riwayat Perkembangan Tabungan</h2>
 
@@ -311,12 +363,14 @@ footer {
         </div>
     </div>
 
-    <footer>
-        🍉 Upin & Ipin - Ayo Rajin Menabung! 🍉
-        <p>Belajar Matematika Informatika dengan JavaScript</p>
-    </footer>
-
 </div>
+
+<!-- FOOTER -->
+<footer>
+    🧽 SpongeBob SquarePants - Bikini Bottom 🧽
+    <p>Belajar Matematika Informatika dengan JavaScript</p>
+    <p>Keep Saving and Stay Happy! 🫧</p>
+</footer>
 
 <script>
 
@@ -329,10 +383,9 @@ function rupiah(angka) {
     }).format(angka);
 }
 
-// FUNGSI MENGHITUNG TABUNGAN
+// FUNGSI HITUNG TABUNGAN
 function hitungTabungan() {
 
-    // Mengambil nilai input
     let saldoAwal = Number(
         document.getElementById("saldoAwal").value
     );
@@ -345,7 +398,7 @@ function hitungTabungan() {
         document.getElementById("jumlahHari").value
     );
 
-    // Validasi input
+    // VALIDASI
     if (
         !Number.isFinite(saldoAwal) ||
         !Number.isFinite(tabunganHarian) ||
@@ -355,30 +408,27 @@ function hitungTabungan() {
         jumlahHari < 1 ||
         jumlahHari > 10000
     ) {
-        alert("Masukkan angka yang valid!");
+        alert("Masukkan data yang valid!");
         return;
     }
 
-    // Saldo awal
     let saldo = saldoAwal;
-
-    // Total tabungan
     let totalMenabung = 0;
-
-    // Menyiapkan tabel
     let tabel = "";
 
     // PERULANGAN FOR
-    for (let hari = 1; hari <= jumlahHari; hari++) {
+    for (
+        let hari = 1;
+        hari <= jumlahHari;
+        hari++
+    ) {
 
         let saldoSebelum = saldo;
 
-        // Menambahkan tabungan setiap hari
         saldo += tabunganHarian;
 
         totalMenabung += tabunganHarian;
 
-        // Membuat baris tabel
         tabel += `
             <tr>
                 <td>${hari}</td>
@@ -389,7 +439,7 @@ function hitungTabungan() {
         `;
     }
 
-    // Menampilkan hasil akhir
+    // TAMPILKAN HASIL
     document.getElementById("totalSaldo").innerText =
         rupiah(saldo);
 
@@ -397,14 +447,14 @@ function hitungTabungan() {
         rupiah(totalMenabung);
 
     document.getElementById("keterangan").innerText =
-        "Saldo akhir setelah " + jumlahHari +
-        " hari menabung. Hebat!";
+        "Yeay! Berhasil menabung selama " +
+        jumlahHari + " hari di Bikini Bottom!";
 
-    // Menampilkan tabel
-    document.getElementById("riwayat").innerHTML = tabel;
+    document.getElementById("riwayat").innerHTML =
+        tabel;
 }
 
-// Otomatis menghitung saat halaman dibuka
+// HITUNG OTOMATIS
 hitungTabungan();
 
 </script>
