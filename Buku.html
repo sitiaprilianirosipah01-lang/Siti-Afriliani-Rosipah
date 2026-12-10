@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rainbow Ruby - Simulasi Inflasi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            rgba(255, 225, 245, 0.35),
+            rgba(220, 225, 255, 0.45)
+        ),
+        linear-gradient(
+            135deg,
+            #ffb6d9,
+            #d9b8ff,
+            #aeeaff,
+            #fff1a8
+        );
+
+    background-attachment: fixed;
+    color: #50365f;
+}
+
+/* HEADER */
+header {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #ff72b6,
+        #bd82f7,
+        #70c9ff
+    );
+
+    border: 4px solid white;
+    border-radius: 30px;
+
+    box-shadow: 0 8px 20px #a56ebc55;
+}
+
+header h1 {
+    font-size: 35px;
+    color: white;
+    text-shadow: 3px 3px #b44d9b;
+}
+
+header p {
+    color: white;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.rainbow {
+    font-size: 45px;
+    margin: 15px;
+}
+
+/* KARAKTER */
+.characters {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.character {
+    background: #ffffffdd;
+    border-radius: 18px;
+    padding: 12px 20px;
+    min-width: 95px;
+    box-shadow: 0 4px 10px #754c9c33;
+}
+
+.character span {
+    font-size: 35px;
+}
+
+.character p {
+    color: #9255b9;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.93);
+    border: 3px solid white;
+    border-radius: 23px;
+    padding: 25px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 6px 18px #8958a633;
+}
+
+.card h2 {
+    color: #ad59a8;
+    margin-bottom: 22px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #76508f;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #d8a2e9;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #fffaff;
+    color: #50365f;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ed78b9;
+    box-shadow: 0 0 7px #ed78b966;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        90deg,
+        #ff72b6,
+        #bc80f5,
+        #70bfff
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #a65ba7;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+/* HASIL */
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.result {
+    padding: 22px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #ffe0f0,
+        #eadfff
+    );
+    border: 2px solid white;
+}
+
+.result h3 {
+    font-size: 15px;
+    color: #8954a5;
+    margin-bottom: 12px;
+}
+
+.total {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e65eaa;
+    overflow-wrap: anywhere;
+}
+
+.result p {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* TABEL */
+.table-container {
+    overflow-x: auto;
+    max-height: 500px;
+    border-radius: 13px;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: linear-gradient(
+        90deg,
+        #e879b8,
+        #a879dc
+    );
+    color: white;
+    padding: 14px;
+    position: sticky;
+    top: 0;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #f0d9f0;
+}
+
+tr:nth-child(even) {
+    background: #fff0f8;
+}
+
+tr:hover {
+    background: #eee4ff;
+}
+
+/* KETERANGAN */
+.info {
+    background: #f2e8ff;
+    border-left: 5px solid #ba78dc;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(
+        90deg,
+        #e879b8,
+        #a879dc,
+        #6bbde9
+    );
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .characters {
+        gap: 8px;
+    }
+
+    .character {
+        padding: 10px;
+        min-width: 75px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .total {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="rainbow">🌈 ☁️ 🌈</div>
+
+    <h1>RAINBOW RUBY</h1>
+
+    <p>BOOK PRICE INFLATION SIMULATOR</p>
+
+    <p>
+        Let's Learn Economics with Rainbow Ruby!
+    </p>
+
+    <div class="characters">
+
+        <div class="character">
+            <span>👧🏻</span>
+            <p>Ruby</p>
+        </div>
+
+        <div class="character">
+            <span>🌈</span>
+            <p>Rainbow</p>
+        </div>
+
+        <div class="character">
+            <span>🦄</span>
+            <p>Magic</p>
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <!-- INPUT -->
+    <div class="card">
+
+        <h2>💖 Form Simulasi Inflasi</h2>
+
+        <div class="form-group">
+            <label>Uang yang Tersedia (Rp)</label>
+
+            <input
+                type="number"
+                id="uang"
+                value="100000"
+                min="0"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Harga Awal Buku (Rp)</label>
+
+            <input
+                type="number"
+                id="harga"
+                value="13250"
+                min="0.01"
+                step="any"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Inflasi Setiap Tahun (%)</label>
+
+            <input
+                type="number"
+                id="inflasi"
+                value="5"
+                step="any"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tahun Awal</label>
+
+            <input
+                type="number"
+                id="tahunAwal"
+                value="2025"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tahun Akhir</label>
+
+            <input
+                type="number"
+                id="tahunAkhir"
+                value="2035"
+            >
+        </div>
+
+        <button onclick="hitungInflasi()">
+            🌈 HITUNG SIMULASI INFLASI
+        </button>
+
+    </div>
+
+
+    <!-- HASIL -->
+    <div class="card">
+
+        <h2>✨ Hasil Simulasi</h2>
+
+        <div class="result-grid">
+
+            <div class="result">
+
+                <h3>📚 Harga Buku Terakhir</h3>
+
+                <div class="total" id="hasilHarga">
+                    Rp0
+                </div>
+
+            </div>
+
+            <div class="result">
+
+                <h3>💰 Jumlah Buku yang Bisa Dibeli</h3>
+
+                <div class="total" id="hasilBuku">
+                    0 Buku
+                </div>
+
+            </div>
+
+            <div class="result">
+
+                <h3>📉 Perubahan Daya Beli</h3>
+
+                <div class="total" id="hasilDayaBeli">
+                    100%
+                </div>
+
+            </div>
+
+            <div class="result">
+
+                <h3>🪙 Sisa Uang</h3>
+
+                <div class="total" id="hasilSisa">
+                    Rp0
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info" id="kesimpulan">
+            Silakan isi data dan tekan tombol hitung.
+        </div>
+
+    </div>
+
+
+    <!-- TABEL -->
+    <div class="card">
+
+        <h2>📊 Tabel Perkembangan Harga Buku</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tahun</th>
+                        <th>Harga Buku</th>
+                        <th>Jumlah Buku</th>
+                        <th>Sisa Uang</th>
+                        <th>Daya Beli</th>
+                    </tr>
+                </thead>
+
+                <tbody id="riwayat">
+
+                    <tr>
+                        <td colspan="5">
+                            Belum ada data.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENJELASAN -->
+    <div class="card">
+
+        <h2>📖 Penjelasan Perhitungan</h2>
+
+        <div class="info">
+
+            <b>Rumus kenaikan harga:</b>
+
+            <p>
+                Harga Baru = Harga Lama × (1 + Inflasi / 100)
+            </p>
+
+            <br>
+
+            <b>Rumus jumlah buku:</b>
+
+            <p>
+                Jumlah Buku = Uang Tersedia ÷ Harga Buku
+            </p>
+
+            <br>
+
+            <b>Rumus daya beli:</b>
+
+            <p>
+                Daya Beli = (Harga Awal ÷ Harga Tahun Ini) × 100%
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    🌈 RAINBOW RUBY ECONOMICS 🌈
+
+    <p>
+        Learn, Calculate, and Explore the World!
+    </p>
+
+    <p>
+        Matematika Informatika - JavaScript
+    </p>
+
+</footer>
+
+
+<script>
+
+// FORMAT RUPIAH
+function rupiah(angka) {
+
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 2
+    }).format(angka);
+
+}
+
+
+// FUNGSI SIMULASI INFLASI
+function hitungInflasi() {
+
+    // AMBIL INPUT
+    let uang = Number(
+        document.getElementById("uang").value
+    );
+
+    let hargaAwal = Number(
+        document.getElementById("harga").value
+    );
+
+    let inflasi = Number(
+        document.getElementById("inflasi").value
+    );
+
+    let tahunAwal = Number(
+        document.getElementById("tahunAwal").value
+    );
+
+    let tahunAkhir = Number(
+        document.getElementById("tahunAkhir").value
+    );
+
+
+    // VALIDASI INPUT
+    if (
+        !Number.isFinite(uang) ||
+        !Number.isFinite(hargaAwal) ||
+        !Number.isFinite(inflasi) ||
+        !Number.isSafeInteger(tahunAwal) ||
+        !Number.isSafeInteger(tahunAkhir) ||
+        uang < 0 ||
+        hargaAwal <= 0 ||
+        inflasi <= -100 ||
+        tahunAwal < 1 ||
+        tahunAkhir < tahunAwal ||
+        tahunAkhir - tahunAwal > 200
+    ) {
+
+        alert("Masukkan data yang valid!");
+
+        return;
+    }
+
+
+    // VARIABEL AWAL
+    let harga = hargaAwal;
+
+    let tabel = "";
+
+    let jumlahBuku = 0;
+
+    let sisaUang = 0;
+
+    let dayaBeli = 100;
+
+
+    // PERULANGAN FOR
+    for (
+        let tahun = tahunAwal;
+        tahun <= tahunAkhir;
+        tahun++
+    ) {
+
+        // Menghitung jumlah buku
+        jumlahBuku = Math.floor(uang / harga);
+
+        // Menghitung sisa uang
+        sisaUang = uang - (jumlahBuku * harga);
+
+        // Menghitung daya beli dibanding tahun awal
+        dayaBeli = (hargaAwal / harga) * 100;
+
+
+        // MEMBUAT TABEL
+        tabel += `
+            <tr>
+
+                <td>${tahun}</td>
+
+                <td>${rupiah(harga)}</td>
+
+                <td>${jumlahBuku} Buku</td>
+
+                <td>${rupiah(sisaUang)}</td>
+
+                <td>${dayaBeli.toFixed(2)}%</td>
+
+            </tr>
+        `;
+
+
+        // KENAIKAN HARGA TAHUN BERIKUTNYA
+        harga = harga * (1 + inflasi / 100);
+
+    }
+
+
+    // TAMPILKAN HASIL AKHIR
+    document.getElementById("hasilHarga").innerText =
+        rupiah(harga / (1 + inflasi / 100));
+
+    document.getElementById("hasilBuku").innerText =
+        jumlahBuku + " Buku";
+
+    document.getElementById("hasilDayaBeli").innerText =
+        dayaBeli.toFixed(2) + "%";
+
+    document.getElementById("hasilSisa").innerText =
+        rupiah(sisaUang);
+
+
+    // KESIMPULAN
+    let perubahan = 100 - dayaBeli;
+
+    let pesan = "";
+
+    if (perubahan > 0) {
+
+        pesan =
+            "Pada tahun " + tahunAkhir +
+            ", daya beli mengalami penurunan sebesar " +
+            perubahan.toFixed(2) +
+            "% dibandingkan tahun " + tahunAwal + ".";
+
+    } else if (perubahan < 0) {
+
+        pesan =
+            "Pada tahun " + tahunAkhir +
+            ", daya beli meningkat sebesar " +
+            Math.abs(perubahan).toFixed(2) +
+            "% dibandingkan tahun " + tahunAwal + ".";
+
+    } else {
+
+        pesan =
+            "Daya beli tetap sama dengan tahun awal.";
+
+    }
+
+    document.getElementById("kesimpulan").innerHTML =
+        "<b>🌟 Kesimpulan Simulasi:</b><br>" +
+        pesan +
+        "<br>Dengan uang " + rupiah(uang) +
+        ", kamu bisa membeli " + jumlahBuku +
+        " buku pada tahun " + tahunAkhir + ".";
+
+
+    // TAMPILKAN TABEL
+    document.getElementById("riwayat").innerHTML =
+        tabel;
+
+}
+
+
+// HITUNG OTOMATIS SAAT WEBSITE DIBUKA
+hitungInflasi();
+
+</script>
+
+</body>
+</html>
