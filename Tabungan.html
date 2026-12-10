@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabungan Upin & Ipin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff3a6, #b9e8ff);
+    color: #333;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    background: #ffcf33;
+    border: 4px solid #333;
+    border-radius: 25px;
+    box-shadow: 6px 6px 0 #333;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #164b9a;
+    text-shadow: 2px 2px white;
+}
+
+header p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* KARAKTER */
+.characters {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.character {
+    text-align: center;
+    font-size: 45px;
+}
+
+.character p {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border: 3px solid #333;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 5px 5px 0 #333;
+}
+
+.card h2 {
+    color: #1656a5;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #f2bd20;
+    box-shadow: 0 0 5px #f2bd20;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 15px;
+    background: #ffcf33;
+    border: 3px solid #333;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #333;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffae00;
+    transform: translateY(-2px);
+}
+
+/* HASIL */
+.result {
+    background: #d8f4ff;
+    border: 3px dashed #1656a5;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result h3 {
+    color: #1656a5;
+    margin-bottom: 10px;
+}
+
+.total {
+    font-size: 30px;
+    color: #e53935;
+    font-weight: bold;
+}
+
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+    max-height: 450px;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 600px;
+}
+
+th {
+    background: #1656a5;
+    color: white;
+    padding: 13px;
+    position: sticky;
+    top: 0;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #fff6cf;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-weight: bold;
+    color: #164b9a;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .total {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>🌈 TABUNGAN UPIN & IPIN 🌈</h1>
+        <p>Rajin Menabung, Masa Depan Gemilang!</p>
+
+        <div class="characters">
+            <div class="character">
+                👦🏻
+                <p>Upin</p>
+            </div>
+
+            <div class="character">
+                👦🏻
+                <p>Ipin</p>
+            </div>
+
+            <div class="character">
+                👧🏻
+                <p>Kak Ros</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- INPUT -->
+    <div class="card">
+        <h2>💰 Form Simulasi Tabungan</h2>
+
+        <div class="form-group">
+            <label>Saldo Awal (Rp)</label>
+            <input type="number" id="saldoAwal"
+            value="100000" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Nominal Tabungan Harian (Rp)</label>
+            <input type="number" id="tabungan"
+            value="5000" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Hari Menabung</label>
+            <input type="number" id="jumlahHari"
+            value="365" min="1" max="10000">
+        </div>
+
+        <button onclick="hitungTabungan()">
+            🪙 HITUNG TABUNGAN
+        </button>
+    </div>
+
+    <!-- HASIL -->
+    <div class="card">
+        <h2>🎉 Hasil Simulasi Tabungan</h2>
+
+        <div class="result">
+            <h3>Total Saldo Akhir</h3>
+            <div class="total" id="totalSaldo">
+                Rp0
+            </div>
+            <p id="keterangan">
+                Silakan hitung tabungan terlebih dahulu.
+            </p>
+        </div>
+
+        <div class="result">
+            <h3>Jumlah Total Tabungan</h3>
+            <div class="total" id="totalMenabung">
+                Rp0
+            </div>
+        </div>
+    </div>
+
+    <!-- RIWAYAT -->
+    <div class="card">
+        <h2>📊 Riwayat Perkembangan Tabungan</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Saldo Awal</th>
+                        <th>Tabungan Harian</th>
+                        <th>Saldo Akhir</th>
+                    </tr>
+                </thead>
+
+                <tbody id="riwayat">
+                    <tr>
+                        <td colspan="4">
+                            Belum ada data tabungan.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        🍉 Upin & Ipin - Ayo Rajin Menabung! 🍉
+        <p>Belajar Matematika Informatika dengan JavaScript</p>
+    </footer>
+
+</div>
+
+<script>
+
+// FORMAT RUPIAH
+function rupiah(angka) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    }).format(angka);
+}
+
+// FUNGSI MENGHITUNG TABUNGAN
+function hitungTabungan() {
+
+    // Mengambil nilai input
+    let saldoAwal = Number(
+        document.getElementById("saldoAwal").value
+    );
+
+    let tabunganHarian = Number(
+        document.getElementById("tabungan").value
+    );
+
+    let jumlahHari = Number(
+        document.getElementById("jumlahHari").value
+    );
+
+    // Validasi input
+    if (
+        !Number.isFinite(saldoAwal) ||
+        !Number.isFinite(tabunganHarian) ||
+        !Number.isSafeInteger(jumlahHari) ||
+        saldoAwal < 0 ||
+        tabunganHarian < 0 ||
+        jumlahHari < 1 ||
+        jumlahHari > 10000
+    ) {
+        alert("Masukkan angka yang valid!");
+        return;
+    }
+
+    // Saldo awal
+    let saldo = saldoAwal;
+
+    // Total tabungan
+    let totalMenabung = 0;
+
+    // Menyiapkan tabel
+    let tabel = "";
+
+    // PERULANGAN FOR
+    for (let hari = 1; hari <= jumlahHari; hari++) {
+
+        let saldoSebelum = saldo;
+
+        // Menambahkan tabungan setiap hari
+        saldo += tabunganHarian;
+
+        totalMenabung += tabunganHarian;
+
+        // Membuat baris tabel
+        tabel += `
+            <tr>
+                <td>${hari}</td>
+                <td>${rupiah(saldoSebelum)}</td>
+                <td>${rupiah(tabunganHarian)}</td>
+                <td>${rupiah(saldo)}</td>
+            </tr>
+        `;
+    }
+
+    // Menampilkan hasil akhir
+    document.getElementById("totalSaldo").innerText =
+        rupiah(saldo);
+
+    document.getElementById("totalMenabung").innerText =
+        rupiah(totalMenabung);
+
+    document.getElementById("keterangan").innerText =
+        "Saldo akhir setelah " + jumlahHari +
+        " hari menabung. Hebat!";
+
+    // Menampilkan tabel
+    document.getElementById("riwayat").innerHTML = tabel;
+}
+
+// Otomatis menghitung saat halaman dibuka
+hitungTabungan();
+
+</script>
+
+</body>
+</html>
